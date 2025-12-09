@@ -309,7 +309,7 @@ class LinkedInJobScraper:
             detail_page = await self.context.new_page()
             detail_page.set_default_timeout(30000)
             
-            await detail_page.goto(job_url, wait_until='networkidle', timeout=config.JOB_DETAIL_TIMEOUT)
+            await detail_page.goto(job_url, wait_until='domcontentloaded', timeout=config.JOB_DETAIL_TIMEOUT)
             
             # Wait for the main content to load
             try:
